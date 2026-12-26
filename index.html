@@ -29,7 +29,7 @@ button:disabled{opacity:.5}
 <style>
 /* 머리: 그 사람의 오행이 바탕색이 된다 */
 header{background:var(--me);color:var(--navy);padding-top:env(safe-area-inset-top,0px);overflow:clip}
-header button{background:transparent;border-color:var(--navy);color:var(--navy);min-height:2.75rem}
+header button{white-space:nowrap;flex:none;background:transparent;border-color:var(--navy);color:var(--navy);min-height:2.75rem}
 .top{display:flex;align-items:center;gap:.5rem;padding:.8rem 1.15rem}.top .lg{font-size:1.45rem;line-height:1;margin-right:auto;text-decoration:none}.top small{display:block;font:500 .75rem/1.4 JP,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin-top:.15rem}
 .card{position:relative;padding:.6rem 1.15rem 0;min-height:21rem;display:flex;flex-direction:column}
 .card .nm{font-weight:700;font-size:1.0625rem;margin:0}.card h1{font-size:clamp(3.3rem,17vw,5rem);line-height:.98;margin:.15rem 0 .55rem;letter-spacing:-.01em}.card .one{margin:0;max-width:19em;line-height:1.5}
@@ -47,7 +47,7 @@ nav.main a[aria-current]{color:var(--navy);background:var(--me)}
 main{padding:1.4rem 1.15rem 8.5rem}
 main h2{font-size:1.7rem;line-height:1.2;margin:2.4rem 0 .8rem}main>h2:first-child,main>.seg:first-child+h2{margin-top:0}main h3{font-size:1.125rem;margin:1.8rem 0 .5rem}
 main p{margin:0 0 .75rem;max-width:62ch}main ul{margin:0 0 .9rem;padding-left:1.2rem;max-width:64ch}main li{margin-bottom:.4rem}main li::marker{color:var(--mef)}.small{font-size:.875rem;color:var(--soft)}
-#view::after{content:'지피지기 1.0.2  Code by JH';white-space:pre;display:block;margin-top:3rem;font-size:.875rem;color:var(--soft)}
+#view::after{content:'지피지기 1.0.3  Code by JH';white-space:pre;display:block;margin-top:3rem;font-size:.875rem;color:var(--soft)}
 .seg{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 1.2rem}.seg button,.seg a{border:1.5px solid var(--line);background:var(--bg);border-radius:.75rem;min-height:2.75rem;padding:0 .9rem;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}.seg [aria-pressed=true],.seg [aria-current]{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
 /* 질문 */
 .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));column-gap:2rem;margin:0 0 .6rem}
@@ -111,6 +111,7 @@ main{padding:2rem 2rem 4rem;max-width:70rem}#msg{bottom:1.5rem;left:calc(clamp(1
   <fieldset><legend>생년월일</legend><div class="g3"><input id="i-y" inputmode="numeric" placeholder="연도" aria-label="태어난 연도"><input id="i-m" inputmode="numeric" placeholder="월" aria-label="태어난 월"><input id="i-d" inputmode="numeric" placeholder="일" aria-label="태어난 일"></div></fieldset>
   <fieldset><legend>태어난 시각(24시간제)</legend><div class="g2"><input id="i-h" inputmode="numeric" placeholder="시 (0~23)" aria-label="태어난 시"><input id="i-mi" inputmode="numeric" placeholder="분 (0~59)" aria-label="태어난 분"></div><label class="ck"><input type="checkbox" id="i-unk">태어난 시각을 모릅니다</label></fieldset>
   <div class="g2"><div class="f"><label for="i-place">출생지</label><select id="i-place"></select></div><div class="f"><label for="i-mar">혼인 상태</label><select id="i-mar"><option value="">선택 안 함</option><option value="single">미혼</option><option value="married">기혼</option></select></div></div>
+  <div class="f" id="pnf" hidden><label for="i-pn">출생 지역 이름</label><input id="i-pn" list="towns" maxlength="30" autocomplete="off" placeholder="예: 김해" aria-describedby="pnm"><datalist id="towns"></datalist><p class="small" id="pnm" style="margin:.35rem 0 0" role="status"></p></div>
   <div class="f" id="lonf" hidden><label for="i-lon">출생지 경도(동경, °)</label><input id="i-lon" inputmode="decimal" placeholder="예: 127.5"></div>
   <details><summary>계산 기준 바꾸기</summary>
     <label class="ck"><input type="checkbox" id="i-sun" checked>출생지에 맞춰 시각을 보정합니다(진태양시)</label>
